@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDVIX - Your College Discovery Partner</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1a1a2e;
+    background: #fff;
+    overflow-x: hidden;
+  }
+
+  /* Navbar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: #fff;
+  }
+
+  .logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0d1b2a;
+    letter-spacing: 2px;
+    text-decoration: none;
+  }
+
+  .logo span {
+    color: #1a6fa0;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #1a1a2e;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .nav-links a:hover {
+    color: #1a6fa0;
+  }
+
+  /* Hero Section */
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    max-width: 500px;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: #e8f4f8;
+    color: #1a6fa0;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-size: 52px;
+    font-weight: 800;
+    color: #0d1b2a;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .hero-title .blue {
+    color: #1a6fa0;
+  }
+
+  .hero-title .deco {
+    display: inline-block;
+    position: relative;
+    top: -10px;
+  }
+
+  .hero-title .deco svg {
+    width: 40px;
+    height: 30px;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 30px;
+  }
+
+  .explore-btn {
+    display: inline-block;
+    background: #0d1b2a;
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.3s;
+  }
+
+  .explore-btn:hover {
+    background: #1a3a5c;
+  }
+
+  .hero-image {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-image img {
+    width: 520px;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: #e8f4f8;
+    border-radius: 50%;
+    top: -50px;
+    right: -50px;
+    z-index: 0;
+  }
+
+  /* Features Bar */
+  .features-bar {
+    display: flex;
+    background: #e8f4f8;
+    border-radius: 20px;
+    margin: 0 60px 60px;
+    overflow: hidden;
+  }
+
+  .feature-item {
+    flex: 1;
+    padding: 28px 24px;
+    text-align: center;
+    border-right: 1px solid #c8dce8;
+  }
+
+  .feature-item:last-child {
+    border-right: none;
+  }
+
+  .feature-item h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0d1b2a;
+    margin-bottom: 4px;
+  }
+
+  .feature-item p {
+    font-size: 13px;
+    color: #666;
+  }
+
+  /* About Section */
+  .about-section {
+    display: flex;
+    align-items: center;
+    padding: 40px 60px 60px;
+    gap: 60px;
+  }
+
+  .about-left {
+    flex: 1;
+    position: relative;
+  }
+
+  .about-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .about-label-line {
+    display: inline-block;
+    width: 60px;
+    height: 2px;
+    background: #1a6fa0;
+    vertical-align: middle;
+    margin-left: 10px;
+  }
+
+  .about-left h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #0d1b2a;
+    margin-bottom: 12px;
+  }
+
+  .about-left h2 .blue {
+    color: #1a6fa0;
+  }
+
+  .about-left p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 30px;
+  }
+
+  .phone-mockup {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .phone-mockup img {
+    width: 100%;
+    height: auto;
+  }
+
+  .about-right {
+    flex: 1;
+  }
+
+  .about-badge {
+    display: inline-block;
+    background: #e8f4f8;
+    color: #1a6fa0;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .about-right h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0d1b2a;
+    margin-bottom: 12px;
+  }
+
+  .about-right > p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .about-features {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+
+  .about-features li {
+    font-size: 15px;
+    color: #1a6fa0;
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .about-features li .check {
+    color: #1a6fa0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .know-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid #0d1b2a;
+    color: #0d1b2a;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .know-more-btn:hover {
+    background: #0d1b2a;
+    color: #fff;
+  }
+
+  /* Stats Bar */
+  .stats-bar {
+    display: flex;
+    background: #0d1b2a;
+    border-radius: 20px;
+    margin: 0 60px 60px;
+    padding: 36px 40px;
+    color: #fff;
+  }
+
+  .stat-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    padding: 0 20px;
+  }
+
+  .stat-item:last-child {
+    border-right: none;
+  }
+
+  .stat-icon {
+    font-size: 28px;
+    opacity: 0.9;
+  }
+
+  .stat-icon svg {
+    width: 32px;
+    height: 32px;
+    fill: #fff;
+  }
+
+  .stat-info h3 {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .stat-info p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* Why Choose Section */
+  .why-section {
+    padding: 40px 60px 60px;
+  }
+
+  .why-badge {
+    display: inline-block;
+    background: #e8f4f8;
+    color: #1a6fa0;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .why-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+  }
+
+  .why-text {
+    max-width: 400px;
+  }
+
+  .why-text h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #0d1b2a;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .why-text h2 .blue {
+    color: #1a6fa0;
+  }
+
+  .why-text p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .why-cards {
+    display: flex;
+    gap: 20px;
+  }
+
+  .why-card {
+    background: #e8f4f8;
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .why-card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: #0d1b2a;
+  }
+
+  .why-card-icon svg {
+    width: 32px;
+    height: 32px;
+    fill: #0d1b2a;
+  }
+
+  .why-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0d1b2a;
+    margin-bottom: 6px;
+  }
+
+  .why-card p {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+  }
+
+  /* FAQ Section */
+  .faq-section {
+    padding: 40px 60px 60px;
+  }
+
+  .faq-section h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0d1b2a;
+    margin-bottom: 24px;
+    text-decoration: underline;
+  }
+
+  .faq-container {
+    background: #0d1b2a;
+    border-radius: 20px;
+    padding: 20px 40px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  .faq-item h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .faq-item .arrow {
+    color: #fff;
+    font-size: 24px;
+  }
+
+  .faq-item .arrow svg {
+    width: 24px;
+    height: 24px;
+    fill: #fff;
+  }
+
+  /* Footer */
+  .footer {
+    background: #0d1b2a;
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .footer-logo {
+    color: #fff;
+  }
+
+  .footer-logo .logo-text {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .footer-logo .tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+  }
+
+  .footer-contact {
+    text-align: right;
+    color: #fff;
+  }
+
+  .footer-contact .contact-label {
+    font-size: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+
+  .social-icons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .social-icons a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+  }
+
+  .social-icons svg {
+    width: 24px;
+    height: 24px;
+    fill: #fff;
+  }
+
+  .footer-contact .email {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <a href="#" class="logo">EDVIX</a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Profile</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Discover . Explore . Grow</div>
+    <h1 class="hero-title">
+      Your College
+      <span class="deco">
+        <svg viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="5" y1="25" x2="20" y2="5" stroke="#1a6fa0" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="12" y1="28" x2="27" y2="8" stroke="#1a6fa0" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="19" y1="30" x2="34" y2="10" stroke="#1a6fa0" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <br><span class="blue">Discovery Partner</span>
+    </h1>
+    <p class="hero-desc">Find the right colleges, explore opportunities, and kickstart your academic journey with EDVIX</p>
+    <a href="#" class="explore-btn">Explore Now</a>
+  </div>
+  <div class="hero-image" style="position:relative;">
+    <div class="hero-bg-circle"></div>
+    <img src="Untitled_Design-removebg-preview.png" alt="University Building" style="position:relative;z-index:1;border-radius:12px;">
+  </div>
+</section>
+
+<!-- Features Bar -->
+<div class="features-bar">
+  <div class="feature-item">
+    <h3>Find colleges</h3>
+    <p>Discover the best options</p>
+  </div>
+  <div class="feature-item">
+    <h3>Explore Internships</h3>
+    <p>Build your career early</p>
+  </div>
+  <div class="feature-item">
+    <h3>College Events</h3>
+    <p>Stay updated</p>
+  </div>
+  <div class="feature-item">
+    <h3>Previous Year Papers</h3>
+    <p>Prepare with ease</p>
+  </div>
+</div>
+
+<!-- About Section -->
+<section class="about-section">
+  <div class="about-left">
+    <div class="about-label">ALL - IN - ONE PLATFORM <span class="about-label-line"></span></div>
+    <h2>Explore <span class="blue">EDVIX</span></h2>
+    <p>Everything you need for your college journey in one place.</p>
+    <div class="phone-mockup">
+      <img src="mk.png" alt="EDVIX App">
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="about-badge">About EDVIX</div>
+    <h2>More Than Just a College Finder</h2>
+    <p>EDVIX is your all-in-one platform to discover colleges, explore opportunities and plan your future with ease.</p>
+    <ul class="about-features">
+      <li><span class="check">✓</span> Find the right college & courses</li>
+      <li><span class="check">✓</span> Stay updated on events & internships</li>
+      <li><span class="check">✓</span> Access previous year question papers</li>
+      <li><span class="check">✓</span> Get personalised recommendations</li>
+    </ul>
+    <a href="#" class="know-more-btn">Know More →</a>
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-icon">
+      <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+    </div>
+    <div class="stat-info">
+      <h3>2L+</h3>
+      <p>Students Benefited</p>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+    </div>
+    <div class="stat-info">
+      <h3>500+</h3>
+      <p>Colleges Listed</p>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon">
+      <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>
+    </div>
+    <div class="stat-info">
+      <h3>1k+</h3>
+      <p>Events Updated</p>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+    </div>
+    <div class="stat-info">
+      <h3>4.8</h3>
+      <p>User Rating</p>
+    </div>
+  </div>
+</div>
+
+<!-- Why Choose Section -->
+<section class="why-section">
+  <div class="why-badge">Why Choose EDVIX</div>
+  <div class="why-header">
+    <div class="why-text">
+      <h2>Your Success,<br><span class="blue">Our Priority</span></h2>
+      <p>With EDVIX, get the right guidance and opportunities at every step of your journey.</p>
+    </div>
+    <div class="why-cards">
+      <div class="why-card">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+        </div>
+        <h4>Easy Access</h4>
+        <p>Find what you need in seconds</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </div>
+        <h4>Trusted Information</h4>
+        <p>Reliable & verified details</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M13.13 22.19l-1.63-5.87c4.47-1.41 7.5-5.72 7.5-10.32C19 2.7 16.3.4 13 0v2.07c2.2.37 4 2.17 4 4.93 0 3.21-2.07 6.24-5.13 7.43L10.24 8.6l-1.5.53 2.07 7.44c-1.61.31-3.31.21-4.81-.28V14.2c1.17.31 2.42.37 3.63.17l-1.37-4.93L6.73 10l1.73 6.2c-2.13-.87-3.89-2.51-4.87-4.61C4.39 16.47 8.34 20.43 13.13 22.19z"/></svg>
+        </div>
+        <h4>Career Growth</h4>
+        <p>Build a brighter Future</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <h4>Student Focused</h4>
+        <p>Designed for Students</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section">
+  <h2>FAQs</h2>
+  <div class="faq-container">
+    <div class="faq-item">
+      <h3>1. What is EDVIX ?</h3>
+      <div class="arrow">
+        <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+      </div>
+    </div>
+    <div class="faq-item">
+      <h3>2. Who can use EDVIX?</h3>
+      <div class="arrow">
+        <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+      </div>
+    </div>
+    <div class="faq-item">
+      <h3>3. How can I find colleges using EDVIX?</h3>
+      <div class="arrow">
+        <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+      </div>
+    </div>
+    <div class="faq-item">
+      <h3>4. Can I find admission details through EDVIX?</h3>
+      <div class="arrow">
+        <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+      </div>
+    </div>
+    <div class="faq-item">
+      <h3>5. Can I access previous-year question papers?</h3>
+      <div class="arrow">
+        <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-logo">
+    <div class="logo-text">EDVIX</div>
+    <div class="tagline">Explore.Plan.Grow</div>
+  </div>
+  <div class="footer-contact">
+    <div class="contact-label">
+      Contact Us:
+      <div class="social-icons">
+        <a href="#">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+        <a href="#">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="#">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="email">edvixeducation@gmail.com</div>
+  </div>
+</footer>
+
+</body>
+</html>
